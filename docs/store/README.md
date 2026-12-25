@@ -20,25 +20,22 @@ Written 2026-12-25 from the code at `0214b97` (version 1.1.0).
 So "we collect nothing" would be wrong. The answers here follow
 [Expo's own declaration guide](https://docs.expo.dev/eas-update/store-privacy-declarations/).
 
-## Fix before submitting (each needs a code change and a new build)
+## Before submitting
 
-1. **Privacy policy link inside the app.** Apple guideline 5.1.1(i) wants it in the app as well as in the
-   listing. Settings > Help & About has none.
-2. **iPhone background audio.** The app declares `UIBackgroundModes: ["audio"]`, but `session.tsx` stops the
-   drill when the app goes to the background. Declaring a background mode the app does not use risks
-   rejection under guideline 2.5.4.
-3. **Android foreground service.** The app asks for `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, and Google Play then
-   wants a written justification and a demo video. The app does not need it.
+Done in the code (needs a build made after this change):
 
-   One change to `app.json` fixes 2 and 3. All three parts are needed, because each audio plugin adds these by
-   default: remove `UIBackgroundModes`; give `expo-audio` the option `enableBackgroundPlayback: false`; give
-   `react-native-audio-api` the options `iosBackgroundMode: false`, `androidForegroundService: false`,
-   `androidPermissions: []`. (Tried with `expo config --type introspect`: both are gone. Not built or run on a
-   phone, so check that cues still play over the silent switch.)
-4. **App icon.** `assets/icon.png` has white corners baked in and a small sparkle mark at bottom right that
-   looks like an AI image tool's watermark. Use a clean, full-square 1024x1024 image. `adaptive-icon.png` is
-   the same file.
-5. **Version shown in the app.** Help & About says 1.0.0; the app is 1.1.0.
+- Settings > Help & About links to the privacy policy (Apple guideline 5.1.1(i)) and shows the real app version.
+- The app no longer declares background audio on iPhone or a foreground service on Android. It stops the drill when
+  it goes to the background, so it used neither. `expo-audio` and `react-native-audio-api` each add both by default:
+  keep their options in `app.json`, and check with `npx expo config --type introspect` after upgrading either.
+
+Still open:
+
+1. **The privacy policy page** must be live at https://marshellis.com/privacy/lax-faceoff before submitting. Until
+   then the link in the app shows a "not found" page. The page is in `marshellis/marshellis-site`.
+2. **App icon.** `assets/icon.png` has white corners baked in and a small sparkle mark at bottom right that looks
+   like an AI image tool's watermark. `adaptive-icon.png` is the same file, and `splash-icon.png` is Expo's
+   placeholder. Choose a replacement, then make a new build: the icon is part of the build.
 
 ## Screenshots: not made
 
@@ -66,7 +63,7 @@ release would remove the iPad set.
 - Rights to `assets/sounds/down.wav`, `set.wav`, `whistle.mp3` and the icon: where did they come from?
 - Price (drafted as free) and countries (drafted as all).
 - Audience. Drafted as 13 and over and **not** Apple's Kids Category (see each store's file for why).
-- Where the privacy policy will be published, and the support page address.
+- Approval of the privacy policy text, and the support page address.
 - The phone number for App Review and the public developer phone/address on Google Play.
 - EU trader status, asked by both stores.
 - Final yes on every answer: the account owner is the one declaring it.

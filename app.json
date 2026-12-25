@@ -10,7 +10,6 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.jljackson222.lacrossefaceofftrainer",
       "infoPlist": {
-        "UIBackgroundModes": ["audio"],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -42,13 +41,21 @@
       "expo-router",
       "expo-font",
       "@react-native-vector-icons/ionicons",
-      "react-native-audio-api",
+      [
+        "react-native-audio-api",
+        {
+          "iosBackgroundMode": false,
+          "androidForegroundService": false,
+          "androidPermissions": []
+        }
+      ],
       "expo-status-bar",
       "expo-asset",
       [
         "expo-audio",
         {
-          "microphonePermission": "Lacrosse Faceoff Trainer uses the microphone only when you record your own custom whistle or call cues."
+          "microphonePermission": "Lacrosse Faceoff Trainer uses the microphone only when you record your own custom whistle or call cues.",
+          "enableBackgroundPlayback": false
         }
       ],
       [

@@ -43,7 +43,7 @@ Put the phone where you can hear it, turn the volume up and get low.
 ```
 
 **Type**: App. **Category**: Sports. **Price**: OWNER (drafted as free; Google does not let a free app become paid later).
-**Contact email**: `apps@marshellis.com` (suggested). **Website / privacy policy URL**: OWNER, must be live.
+**Contact email**: `apps@marshellis.com` (suggested). **Privacy policy URL**: `https://marshellis.com/privacy/lax-faceoff` (OWNER: must be live first). **Website**: `https://marshellis.com`
 
 ## App content answers
 
@@ -55,7 +55,7 @@ Put the phone where you can hear it, turn the volume up and get low.
 | News, government, financial features | No to each |
 | Advertising ID | No |
 | Health apps | OWNER. "Activity and fitness" is the cautious choice, because the app records practice sessions; the alternative is "doesn't provide any health features" |
-| Foreground service | Nothing to declare once fix 3 in the [README](README.md) is built. Otherwise Google asks for a justification and a video |
+| Foreground service | Nothing to declare: the app no longer asks for the permission |
 
 ## Content rating questionnaire
 

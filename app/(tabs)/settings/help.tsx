@@ -1,7 +1,9 @@
+import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PRIVACY_POLICY_URL } from '@/src/links';
 import { Colors } from '@/src/theme/colors';
 
 function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {
@@ -11,6 +13,14 @@ function InfoCard({ title, children }: { title: string; children: React.ReactNod
       {children}
     </View>
   );
+}
+
+async function openPrivacyPolicy() {
+  try {
+    await Linking.openURL(PRIVACY_POLICY_URL);
+  } catch {
+    Alert.alert("Couldn't open the page", `You can read it at ${PRIVACY_POLICY_URL}`);
+  }
 }
 
 export default function HelpScreen() {
@@ -33,7 +43,9 @@ export default function HelpScreen() {
             <Text style={styles.sectionTitle}>App Information</Text>
 
             <InfoCard title="Version">
-              <Text style={styles.infoText}>1.0.0</Text>
+              <Text testID="app-version" style={styles.infoText}>
+                {Constants.expoConfig?.version ?? 'Unknown'}
+              </Text>
             </InfoCard>
 
             <InfoCard title="About">
@@ -41,6 +53,21 @@ export default function HelpScreen() {
                 Lacrosse Face-off Trainer helps players practice face-off timing and reaction speed
                 with customizable drills and variable timing sequences.
               </Text>
+            </InfoCard>
+
+            <InfoCard title="Privacy">
+              <Text style={styles.infoText}>
+                Your recordings and practice history stay on this device.
+              </Text>
+              <Pressable
+                testID="privacy-policy-link"
+                accessibilityRole="link"
+                accessibilityHint="Opens in your browser"
+                style={styles.link}
+                onPress={openPrivacyPolicy}
+              >
+                <Text style={styles.linkText}>Privacy policy</Text>
+              </Pressable>
             </InfoCard>
           </View>
 
@@ -190,6 +217,17 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: Colors.textSecondary,
     lineHeight: 20,
+  },
+  link: {
+    minHeight: 44,
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+  },
+  linkText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: Colors.primary,
+    textDecorationLine: 'underline',
   },
   boldText: {
     fontWeight: 'bold',
