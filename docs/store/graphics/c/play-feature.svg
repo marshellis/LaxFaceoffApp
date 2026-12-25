@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500"><rect width="1024" height="500" fill="#1B365D"/>
+  <g transform="translate(40 45) scale(.4)">
+  <circle cx="430" cy="580" r="190" fill="#FFFFFF"/><path d="M430 390 H800 a26 26 0 0 1 26 26 V500 a26 26 0 0 1 -26 26 H600 Z" fill="#FFFFFF"/>
+  <circle cx="430" cy="580" r="84" fill="#1B365D"/><circle cx="430" cy="580" r="44" fill="#4CAF50"/>
+  <g stroke="#4CAF50" stroke-width="34" stroke-linecap="round"><path d="M560 318 V232 M664 330 L712 262 M456 330 L408 262"/></g></g>
+  <g fill="#fff" font-family="'Liberation Sans','DejaVu Sans',Arial,sans-serif" font-weight="700">
+  <text x="470" y="215" font-size="68">Lacrosse</text><text x="470" y="290" font-size="68">Faceoff Trainer</text>
+  <text x="472" y="350" font-size="31" font-weight="400">Down. Set. Whistle. React.</text></g></svg>

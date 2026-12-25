@@ -33,9 +33,7 @@ Still open:
 
 1. **The privacy policy page** must be live at https://marshellis.com/privacy/lax-faceoff before submitting. Until
    then the link in the app shows a "not found" page. The page is in `marshellis/marshellis-site`.
-2. **App icon.** `assets/icon.png` has white corners baked in and a small sparkle mark at bottom right that looks
-   like an AI image tool's watermark. `adaptive-icon.png` is the same file, and `splash-icon.png` is Expo's
-   placeholder. Choose a replacement, then make a new build: the icon is part of the build.
+2. **App icon.** New one in `assets/`, with alternatives in [graphics](graphics/README.md). It needs a build made after it is merged.
 
 ## Screenshots: not made
 
@@ -47,8 +45,8 @@ version would not be the real app. Needed:
 | App Store, iPhone 6.9" | 1320x2868 (1290x2796 also accepted) | 1 to 10 |
 | App Store, iPad 13" (required because `supportsTablet` is true) | 2064x2752 or 2048x2732 | 1 to 10 |
 | Google Play, phone | each side 320 to 3840 px; long side at most 2.3x the short side | 2 to 8 |
-| Google Play, app icon | 512x512 PNG, up to 1 MB | 1 |
-| Google Play, feature graphic | 1024x500, no transparency | 1 |
+| Google Play, app icon | 512x512 PNG, up to 1 MB | ready: [graphics](graphics/README.md) |
+| Google Play, feature graphic | 1024x500, no transparency | ready: [graphics](graphics/README.md) |
 
 [Apple's size page](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/)
 is not consistent about whether a 6.3" set is also required; App Store Connect will say when uploading.
@@ -60,7 +58,7 @@ release would remove the iPad set.
 
 ## Only the account owner can answer
 
-- Rights to `assets/sounds/down.wav`, `set.wav`, `whistle.mp3` and the icon: where did they come from?
+- Rights to `assets/sounds/down.wav`, `set.wav`, `whistle.mp3`: where did they come from?
 - Price (drafted as free) and countries (drafted as all).
 - Audience. Drafted as 13 and over and **not** Apple's Kids Category (see each store's file for why).
 - Approval of the privacy policy text, and the support page address.
