@@ -16,7 +16,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1B365D"
       },
       "package": "com.marshellis.laxfaceoff",
       "permissions": ["RECORD_AUDIO", "MODIFY_AUDIO_SETTINGS"]
