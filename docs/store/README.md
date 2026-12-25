@@ -24,13 +24,17 @@ So "we collect nothing" would be wrong. The answers here follow
 
 1. **Privacy policy link inside the app.** Apple guideline 5.1.1(i) wants it in the app as well as in the
    listing. Settings > Help & About has none.
-2. **iPhone background audio.** `UIBackgroundModes: ["audio"]` is declared, but `session.tsx` stops the
+2. **iPhone background audio.** The app declares `UIBackgroundModes: ["audio"]`, but `session.tsx` stops the
    drill when the app goes to the background. Declaring a background mode the app does not use risks
-   rejection under guideline 2.5.4. Remove it from `app.json` *and* set the `react-native-audio-api` plugin
-   option `iosBackgroundMode: false` (its default adds the mode back).
-3. **Android foreground service.** The same plugin adds `FOREGROUND_SERVICE_MEDIA_PLAYBACK` by default, and
-   Google Play then asks for a written justification and a demo video. The app does not need it: set
-   `androidForegroundService: false` and `androidPermissions: []`, then check the built manifest.
+   rejection under guideline 2.5.4.
+3. **Android foreground service.** The app asks for `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, and Google Play then
+   wants a written justification and a demo video. The app does not need it.
+
+   One change to `app.json` fixes 2 and 3. All three parts are needed, because each audio plugin adds these by
+   default: remove `UIBackgroundModes`; give `expo-audio` the option `enableBackgroundPlayback: false`; give
+   `react-native-audio-api` the options `iosBackgroundMode: false`, `androidForegroundService: false`,
+   `androidPermissions: []`. (Tried with `expo config --type introspect`: both are gone. Not built or run on a
+   phone, so check that cues still play over the silent switch.)
 4. **App icon.** `assets/icon.png` has white corners baked in and a small sparkle mark at bottom right that
    looks like an AI image tool's watermark. Use a clean, full-square 1024x1024 image. `adaptive-icon.png` is
    the same file.
