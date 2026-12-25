@@ -56,7 +56,7 @@ Put the phone where you can hear it, turn the volume up and get low.
 
 **What's New**: not shown for a first release. **Copyright**: `2026 Marshellis LLC` (use the release year).
 **Categories**: Sports; second choice Health & Fitness, or leave empty.
-**Support URL / Privacy Policy URL**: OWNER: both must be live pages before submitting.
+**Privacy Policy URL**: `https://marshellis.com/privacy/lax-faceoff` (OWNER: must be live first). **Support URL**: OWNER, must be a live page.
 **Price**: OWNER (drafted as free). **Encryption**: already answered in the app (`ITSAppUsesNonExemptEncryption: false`).
 **Content rights**: OWNER: confirm the rights to the sounds and icon.
 

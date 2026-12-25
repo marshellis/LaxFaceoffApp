@@ -67,6 +67,8 @@ screens render state and call into `src/` (no business logic in screens).
   changes on every app update.
 - **A running practice session keeps the screen awake and stops if the app is backgrounded**
   (`app/(tabs)/practice/session.tsx`); otherwise a locked phone records a session that never played.
+- **No background audio, on purpose.** `expo-audio` and `react-native-audio-api` both add it by default (and an Android
+  foreground service, which Google Play wants justified on video), so `app.json` turns it off in both plugins.
 - **Safe areas come from `react-native-safe-area-context`**, not React Native's iOS-only
   `SafeAreaView` (Android is always edge-to-edge). Screens have no headers, so they take
   `edges={['top', 'left', 'right']}` and the tab bar owns the bottom.
